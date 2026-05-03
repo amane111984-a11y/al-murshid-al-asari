@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المرشد الأسري</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Amiri:wght@400;700&display=swap');
+:root{
+  --teal:#0d7a6e;--teal-l:#14a899;--teal-d:#094f47;
+  --gold:#c9a84c;--gold-l:#e8c97a;
+  --cream:#faf7f2;--gray:#6b6560;--dark:#1a1612;
+  --red:#b83232;--green:#1a7a4a;
+  --sh:0 8px 40px rgba(9,79,71,0.13);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--dark);min-height:100vh;direction:rtl;}
+.screen{display:none;min-height:100vh;flex-direction:column;}
+.screen.active{display:flex;}
+
+/* LANDING */
+#s-land{background:linear-gradient(150deg,var(--teal-d) 0%,var(--teal) 55%,#1a9e8f 100%);
+  align-items:center;justify-content:center;padding:50px 24px;text-align:center;position:relative;overflow:hidden;}
+#s-land::before,#s-land::after{content:'';position:absolute;border-radius:50%;border:1px solid rgba(201,168,76,.15);}
+#s-land::before{width:520px;height:520px;top:-200px;left:-200px;animation:pulse 7s ease-in-out infinite;}
+#s-land::after{width:360px;height:360px;bottom:-100px;right:-100px;animation:pulse 9s ease-in-out infinite reverse;}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.4}50%{transform:scale(1.1);opacity:1}}
+.land-z{position:relative;z-index:1;}
+.land-icon{font-size:56px;margin-bottom:10px;}
+.land-title{font-family:'Amiri',serif;font-size:42px;color:#fff;font-weight:700;line-height:1.2;margin-bottom:6px;}
+.land-title span{color:var(--gold-l);}
+.land-sub{font-size:15px;color:rgba(255,255,255,.76);max-width:340px;line-height:1.9;margin:14px auto 30px;}
+.land-badge{background:rgba(255,255,255,.1);border:1px solid rgba(201,168,76,.35);
+  border-radius:50px;padding:7px 22px;color:var(--gold-l);font-size:13px;margin-bottom:32px;display:inline-block;}
+
+/* BUTTONS */
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--teal-d);
+  border:none;padding:16px 46px;border-radius:50px;font-family:'Tajawal',sans-serif;
+  font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 6px 24px rgba(201,168,76,.4);transition:all .3s;}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(201,168,76,.5);}
+.btn-teal{width:100%;padding:15px;background:linear-gradient(135deg,var(--teal-d),var(--teal));
+  color:#fff;border:none;border-radius:14px;font-family:'Tajawal',sans-serif;
+  font-size:16px;font-weight:700;cursor:pointer;transition:all .3s;margin-top:6px;}
+.btn-teal:hover{opacity:.91;transform:translateY(-2px);}
+.btn-teal:disabled{opacity:.35;cursor:not-allowed;transform:none;}
+.btn-outline{width:100%;padding:13px;background:transparent;border:2px solid var(--teal);
+  color:var(--teal-d);border-radius:14px;font-family:'Tajawal',sans-serif;
+  font-size:15px;font-weight:600;cursor:pointer;transition:all .3s;margin-top:8px;}
+.btn-outline:hover{background:var(--teal);color:#fff;}
+
+/* LAYOUT */
+.wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 16px;}
+.card{background:#fff;border-radius:24px;padding:32px 24px;max-width:480px;width:100%;box-shadow:var(--sh);}
+.ctitle{font-size:20px;font-weight:700;color:var(--teal-d);margin-bottom:20px;text-align:center;}
+.slbl{font-size:12px;font-weight:700;color:var(--teal);letter-spacing:1px;
+  margin:18px 0 10px;padding-bottom:5px;border-bottom:2px solid #e8f4f3;}
+.row{display:flex;gap:10px;}
+.fg{margin-bottom:14px;flex:1;}
+.fg label{display:block;font-size:13px;font-weight:600;color:var(--gray);margin-bottom:6px;}
+.fg input{width:100%;padding:12px 14px;border:2px solid #e8e4df;border-radius:12px;
+  font-family:'Tajawal',sans-serif;font-size:15px;color:var(--dark);background:var(--cream);
+  outline:none;direction:rtl;transition:border-color .3s;}
+.fg input:focus{border-color:var(--teal-l);background:#fff;}
+.div-line{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--gray);font-size:13px;}
+.div-line::before,.div-line::after{content:'';flex:1;height:1px;background:#e8e4df;}
+
+/* ROLE */
+#s-role{background:var(--cream);}
+.rbtn{width:100%;padding:18px;border-radius:16px;border:2px solid transparent;
+  cursor:pointer;transition:all .3s;font-family:'Tajawal',sans-serif;
+  font-size:16px;font-weight:600;text-align:right;margin-bottom:12px;}
+.rbtn .rn{font-size:17px;font-weight:700;display:block;margin-bottom:3px;}
+.rbtn .rh{font-size:12px;opacity:.7;}
+.rbtn.hus{background:linear-gradient(135deg,#e8f4f3,#ceecea);color:var(--teal-d);border-color:var(--teal-l);}
+.rbtn.wif{background:linear-gradient(135deg,#fef6e8,#fdebd0);color:#7a4f1a;border-color:var(--gold);}
+.rbtn:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.09);}
+.rbtn.done{opacity:.4;cursor:default;transform:none!important;pointer-events:none;}
+
+/* QUIZ */
+#s-quiz{background:var(--cream);padding:0;}
+.qhdr{background:linear-gradient(135deg,var(--teal-d),var(--teal));padding:20px 20px 26px;color:#fff;}
+.qhdr-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.qtag{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);
+  border-radius:20px;padding:5px 14px;font-size:13px;color:var(--gold-l);}
+.qprog{font-size:13px;opacity:.8;}
+.pbar{height:6px;background:rgba(255,255,255,.2);border-radius:3px;overflow:hidden;}
+.pfill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-l));border-radius:3px;transition:width .5s;}
+.qbody{padding:22px 18px;flex:1;}
+.qtext{font-size:17px;font-weight:700;color:var(--dark);line-height:1.75;margin-bottom:22px;}
+.opts{display:flex;flex-direction:column;gap:10px;}
+.opt{padding:14px 18px;border:2px solid #e8e4df;border-radius:14px;background:#fff;
+  text-align:right;font-family:'Tajawal',sans-serif;font-size:15px;color:var(--dark);cursor:pointer;transition:all .25s;}
+.opt:hover{border-color:var(--teal-l);background:#f0faf9;transform:translateX(-4px);}
+.opt.sel{border-color:var(--teal);background:linear-gradient(135deg,#e8f4f3,#d0eeeb);color:var(--teal-d);font-weight:600;}
+.qnav{padding:0 18px 24px;}
+
+/* RESULTS */
+#s-res{background:var(--cream);padding:0;}
+.rhdr{background:linear-gradient(135deg,var(--teal-d),var(--teal));padding:28px 22px;text-align:center;color:#fff;}
+.rhdr h2{font-size:21px;font-weight:800;margin-bottom:4px;}
+.rhdr p{font-size:13px;opacity:.8;}
+.rbody{padding:16px;}
+.bc{background:#fff;border-radius:16px;padding:18px;margin-bottom:12px;
+  box-shadow:0 3px 14px rgba(0,0,0,.06);border-right:4px solid var(--teal);}
+.bc.high{border-right-color:var(--red);}
+.bc.medium{border-right-color:var(--gold);}
+.bc.low{border-right-color:var(--green);}
+.btop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.bname{font-size:15px;font-weight:700;}
+.blvl{font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;}
+.blvl.high{background:#fdeaea;color:var(--red);}
+.blvl.medium{background:#fef6e8;color:#8a5d10;}
+.blvl.low{background:#eafaf1;color:var(--green);}
+.bbar{height:7px;background:#f0ede8;border-radius:4px;overflow:hidden;margin-bottom:10px;}
+.bfill{height:100%;border-radius:4px;transition:width 1s;}
+.bfill.high{background:linear-gradient(90deg,var(--red),#e05a5a);}
+.bfill.medium{background:linear-gradient(90deg,var(--gold),var(--gold-l));}
+.bfill.low{background:linear-gradient(90deg,var(--green),#2ecc71);}
+.bsimple{background:var(--cream);border-radius:10px;padding:12px;font-size:14px;color:#444;line-height:1.8;}
+.bsimple b{color:var(--teal-d);}
+.baction{margin-top:8px;font-weight:600;color:var(--teal);font-size:13px;}
+.ract{padding:0 16px 32px;display:flex;flex-direction:column;gap:10px;}
+
+/* SENDING */
+#s-send{background:var(--cream);}
+.spin-card{background:#fff;border-radius:24px;padding:48px 28px;max-width:360px;width:100%;
+  box-shadow:var(--sh);text-align:center;}
+.spinner{width:54px;height:54px;border:4px solid #e8e4df;border-top-color:var(--teal);
+  border-radius:50%;margin:0 auto 22px;animation:spin 1s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin-card h3{font-size:18px;font-weight:700;color:var(--teal-d);margin-bottom:8px;}
+.spin-card p{font-size:14px;color:var(--gray);}
+
+/* EMAIL READY */
+#s-ready{background:var(--cream);}
+.ehdr{background:linear-gradient(135deg,var(--teal-d),var(--teal));padding:28px 22px;text-align:center;color:#fff;}
+.ehdr h2{font-size:20px;font-weight:800;margin-bottom:4px;}
+.ehdr p{font-size:13px;opacity:.8;}
+.ebody{padding:18px;}
+.preview-box{background:#fff;border:1px solid #e0dbd4;border-radius:12px;
+  padding:14px;font-size:12px;color:#444;line-height:1.8;max-height:180px;overflow-y:auto;
+  margin-bottom:16px;font-family:monospace;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;}
+.copy-ok{display:none;background:#eafaf1;border:1px solid var(--green);border-radius:10px;
+  padding:10px;font-size:13px;color:var(--green);font-weight:700;text-align:center;margin-bottom:12px;}
+.mailto-btn{display:block;width:100%;padding:17px;
+  background:linear-gradient(135deg,#1a7a4a,#27ae60);color:#fff;
+  border:none;border-radius:16px;font-family:'Tajawal',sans-serif;
+  font-size:17px;font-weight:800;cursor:pointer;text-decoration:none;
+  text-align:center;margin-bottom:10px;transition:all .3s;}
+.mailto-btn:hover{opacity:.91;transform:translateY(-2px);}
+.copy-btn{width:100%;padding:13px;background:#fff;border:2px solid var(--teal);
+  color:var(--teal-d);border-radius:14px;font-family:'Tajawal',sans-serif;
+  font-size:15px;font-weight:700;cursor:pointer;margin-bottom:10px;transition:all .3s;}
+.copy-btn:hover{background:var(--teal);color:#fff;}
+.skip-btn{width:100%;padding:11px;background:transparent;border:1px solid #ccc;
+  color:#999;border-radius:12px;font-family:'Tajawal',sans-serif;font-size:14px;cursor:pointer;}
+
+/* DONE */
+#s-done{background:linear-gradient(150deg,var(--teal-d),var(--teal));}
+.done-card{background:rgba(255,255,255,.12);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.2);border-radius:28px;padding:44px 26px;
+  max-width:420px;width:100%;text-align:center;color:#fff;}
+.done-icon{font-size:60px;margin-bottom:18px;}
+.done-card h2{font-size:24px;font-weight:800;margin-bottom:10px;}
+.done-card p{font-size:14px;opacity:.85;line-height:1.9;margin-bottom:22px;}
+.done-note{background:rgba(201,168,76,.2);border:1px solid rgba(201,168,76,.4);
+  border-radius:12px;padding:14px;font-size:13px;color:var(--gold-l);line-height:1.8;margin-bottom:22px;}
+.btn-survey{width:100%;padding:16px;background:linear-gradient(135deg,var(--gold),var(--gold-l));
+  color:var(--teal-d);border:none;border-radius:14px;font-family:'Tajawal',sans-serif;
+  font-size:16px;font-weight:700;cursor:pointer;transition:all .3s;}
+.btn-survey:hover{transform:translateY(-2px);}
+
+/* SURVEY */
+#s-survey{background:var(--cream);padding:0;}
+.shdr{background:linear-gradient(135deg,#3a2a6e,#5b4397);padding:28px 22px;text-align:center;color:#fff;}
+.shdr h2{font-size:21px;font-weight:800;margin-bottom:4px;}
+.shdr p{font-size:13px;opacity:.8;}
+.sbody{padding:16px;}
+.sq{background:#fff;border-radius:16px;padding:18px;margin-bottom:12px;box-shadow:0 3px 14px rgba(0,0,0,.06);}
+.sq-t{font-size:15px;font-weight:700;color:var(--dark);margin-bottom:14px;line-height:1.7;}
+.sopt{display:flex;align-items:center;gap:10px;padding:11px 14px;
+  border:2px solid #e8e4df;border-radius:12px;cursor:pointer;
+  transition:all .25s;font-size:14px;font-family:'Tajawal',sans-serif;margin-bottom:8px;}
+.sopt:last-child{margin-bottom:0;}
+.sopt:hover{border-color:#5b4397;background:#f3f0ff;}
+.sopt.sel{border-color:#5b4397;background:#f3f0ff;color:#3a2a6e;font-weight:600;}
+.sdot{width:18px;height:18px;border-radius:50%;border:2px solid #ccc;flex-shrink:0;transition:all .25s;}
+.sopt.sel .sdot{border-color:#5b4397;background:#5b4397;}
+.att-box{background:linear-gradient(135deg,#f3f0ff,#e8f4f3);border:2px solid #5b4397;
+  border-radius:16px;padding:18px;margin-bottom:12px;text-align:center;}
+.att-box h3{font-size:16px;font-weight:700;color:#3a2a6e;margin-bottom:14px;}
+.att-btns{display:flex;gap:10px;}
+.abtn{flex:1;padding:13px;border-radius:12px;border:2px solid transparent;
+  font-family:'Tajawal',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .3s;}
+.abtn.y{background:#eafaf1;color:var(--green);border-color:var(--green);}
+.abtn.n{background:#fdeaea;color:var(--red);border-color:var(--red);}
+.abtn.sy{background:var(--green);color:#fff;}
+.abtn.sn{background:var(--red);color:#fff;}
+.stxt{width:100%;padding:13px;border:2px solid #e8e4df;border-radius:12px;
+  font-family:'Tajawal',sans-serif;font-size:15px;color:var(--dark);background:var(--cream);
+  outline:none;resize:vertical;min-height:90px;direction:rtl;transition:border-color .3s;}
+.stxt:focus{border-color:#5b4397;background:#fff;}
+.sact{padding:0 16px 36px;}
+.btn-sub{width:100%;padding:16px;background:linear-gradient(135deg,#3a2a6e,#5b4397);
+  color:#fff;border:none;border-radius:14px;font-family:'Tajawal',sans-serif;
+  font-size:16px;font-weight:700;cursor:pointer;transition:all .3s;}
+.btn-sub:hover{opacity:.92;}
+
+/* SURVEY DONE */
+#s-sdone{background:linear-gradient(150deg,#3a2a6e,#5b4397);}
+.sdone-card{background:rgba(255,255,255,.12);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.2);border-radius:28px;padding:44px 26px;
+  max-width:420px;width:100%;text-align:center;color:#fff;}
+</style>
+</head>
+<body>
+
+<!-- ══ LANDING ══ -->
+<div id="s-land" class="screen active">
+  <div class="land-z">
+    <div class="land-icon">🏛️</div>
+    <h1 class="land-title">المرشد <span>الأسري</span></h1>
+
+    <p class="land-sub">
+      أداة تشخيصية متخصصة تكشف أنماط التفكير التي تؤثر على العلاقة الزوجية،
+      وتقدّم لكل زوج توجيهاً عملياً يُعينه على فهم نفسه قبل اتخاذ أي قرار.
+    </p>
+
+    <div class="land-badge">⚖️ برنامج المرشد الأسري — المحكمة</div>
+
+    <button class="btn-gold" onclick="show('s-couple')" style="margin-bottom:32px;">ابدأ التقييم الآن</button>
+
+    <!-- بطاقة الإعداد -->
+    <div style="
+      background:rgba(255,255,255,0.1);
+      border:1px solid rgba(201,168,76,0.3);
+      border-radius:18px;
+      padding:18px 22px;
+      max-width:340px;
+      margin:0 auto;
+      text-align:center;
+    ">
+      <div style="font-size:11px;letter-spacing:2px;color:rgba(255,255,255,0.55);margin-bottom:8px;">فكرة وإعداد</div>
+      <div style="font-family:'Amiri',serif;font-size:20px;color:var(--gold-l);font-weight:700;margin-bottom:4px;">
+        الأخصائية النفسية
+      </div>
+      <div style="font-family:'Amiri',serif;font-size:22px;color:#fff;font-weight:700;margin-bottom:8px;">
+        أماني خضر الصفوري
+      </div>
+      <div style="width:40px;height:1px;background:rgba(201,168,76,0.4);margin:0 auto 8px;"></div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.6);line-height:1.7;">
+        برنامج المرشد الأسري<br>الإصلاح الأسري في المحكمة
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ COUPLE INFO ══ -->
+<div id="s-couple" class="screen">
+  <div class="wrap">
+    <div class="card">
+      <div class="ctitle">🧑‍🤝‍🧑 بيانات الزوجين</div>
+      <div class="slbl">👨 الزوج</div>
+      <div class="fg"><label>الاسم الكامل</label><input type="text" id="h-name" placeholder="اسم الزوج"/></div>
+      <div class="row">
+        <div class="fg"><label>📧 البريد الإلكتروني</label><input type="email" id="h-email" placeholder="البريد" dir="ltr"/></div>
+        <div class="fg"><label>📱 رقم الهاتف</label><input type="tel" id="h-phone" placeholder="05xxxxxxxx" dir="ltr"/></div>
+      </div>
+      <div class="div-line">معلومات الزوجة</div>
+      <div class="slbl">👩 الزوجة</div>
+      <div class="fg"><label>الاسم الكامل</label><input type="text" id="w-name" placeholder="اسم الزوجة"/></div>
+      <div class="row">
+        <div class="fg"><label>📧 البريد الإلكتروني</label><input type="email" id="w-email" placeholder="البريد" dir="ltr"/></div>
+        <div class="fg"><label>📱 رقم الهاتف</label><input type="tel" id="w-phone" placeholder="05xxxxxxxx" dir="ltr"/></div>
+      </div>
+      <div class="div-line">معلومات القضية</div>
+      <div class="fg"><label>رقم القضية (اختياري)</label><input type="text" id="c-num" placeholder="رقم القضية في المحكمة"/></div>
+      <button class="btn-teal" onclick="startCouple()">التالي ←</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ROLE SELECT ══ -->
+<div id="s-role" class="screen">
+  <div class="wrap">
+    <div class="card" style="text-align:center;">
+      <div style="font-size:38px;margin-bottom:12px;">👤</div>
+      <div class="ctitle">من يبدأ التقييم أولاً؟</div>
+      <p style="font-size:14px;color:var(--gray);line-height:1.8;margin-bottom:22px;">كل طرف يُكمل التقييم بشكل منفصل وسري، ثم تصل النتائج للمستشارة</p>
+      <button class="rbtn hus" id="rbtn-h" onclick="selectRole('زوج')">
+        <span class="rn">🧔 الزوج</span>
+        <span class="rh" id="rh-h">يبدأ التقييم</span>
+      </button>
+      <button class="rbtn wif" id="rbtn-w" onclick="selectRole('زوجة')">
+        <span class="rn">👩 الزوجة</span>
+        <span class="rh" id="rh-w">تبدأ التقييم</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ QUIZ ══ -->
+<div id="s-quiz" class="screen">
+  <div class="qhdr">
+    <div class="qhdr-top">
+      <span class="qtag" id="q-tag">الزوج</span>
+      <span class="qprog" id="q-prog">السؤال 1 من 20</span>
+    </div>
+    <div class="pbar"><div class="pfill" id="p-fill" style="width:5%"></div></div>
+  </div>
+  <div class="qbody" id="q-body"></div>
+  <div class="qnav"><button class="btn-teal" id="btn-next" onclick="nextQ()" disabled>التالي ←</button></div>
+</div>
+
+<!-- ══ RESULTS ══ -->
+<div id="s-res" class="screen">
+  <div class="rhdr">
+    <h2 id="r-title">نتائجك</h2>
+    <p id="r-sub">تقرير التحيزات الفكرية</p>
+  </div>
+  <div class="rbody" id="r-body"></div>
+  <div class="ract">
+    <button class="btn-teal" onclick="goSend()">📤 إرسال النتائج للمستشارة</button>
+    <button class="btn-outline" id="btn-partner" onclick="switchPartner()">🔄 تقييم الطرف الآخر</button>
+  </div>
+</div>
+
+<!-- ══ SENDING ══ -->
+<div id="s-send" class="screen">
+  <div class="wrap">
+    <div class="spin-card">
+      <div class="spinner"></div>
+      <h3>جاري تجهيز التقرير...</h3>
+      <p>يتم الآن إعداد ملخص ذكي للجلسة الإرشادية</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ EMAIL READY ══ -->
+<div id="s-ready" class="screen">
+  <div class="ehdr">
+    <h2 id="e-title">التقرير جاهز للإرسال</h2>
+    <p>اضغطي الزر الأخضر لفتح تطبيق البريد مع التقرير كاملاً</p>
+  </div>
+  <div class="ebody">
+    <div class="copy-ok" id="copy-ok">✅ تم نسخ التقرير تلقائياً — يمكنك لصقه في بريدك</div>
+    <div class="preview-box" id="r-preview"></div>
+    <a id="mailto-a" class="mailto-btn" href="#">📨 افتح تطبيق البريد وأرسل التقرير</a>
+    <button class="copy-btn" onclick="copyReport()">📋 نسخ التقرير للحافظة</button>
+    <button class="skip-btn" onclick="afterSend()">✓ تم الإرسال — المتابعة للاستبيان</button>
+  </div>
+</div>
+
+<!-- ══ DONE ══ -->
+<div id="s-done" class="screen">
+  <div class="wrap">
+    <div class="done-card">
+      <div class="done-icon">✅</div>
+      <h2 id="d-title">تم!</h2>
+      <p id="d-msg">شكراً. إدراك الأنماط هو أولى خطوات التغيير الإيجابي.</p>
+      <div class="done-note">💡 شكراً لصدقك مع نفسك. هذه الخطوة تعكس رغبة حقيقية في الفهم والتحسين.</div>
+      <button class="btn-survey" onclick="show('s-survey')">📋 أكمل استبيان الحضور والفائدة ←</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SURVEY ══ -->
+<div id="s-survey" class="screen">
+  <div class="shdr">
+    <h2>📋 استبيان المتابعة</h2>
+    <p>رأيك يساعدنا على تطوير خدمة الإرشاد الأسري</p>
+  </div>
+  <div class="sbody">
+    <div class="att-box">
+      <h3>هل ستحضر دورة الإرشاد الأسري؟</h3>
+      <div class="att-btns">
+        <button class="abtn y" id="ayes" onclick="setAttend(true)">✅ نعم، سأحضر</button>
+        <button class="abtn n" id="ano" onclick="setAttend(false)">❌ لن أحضر</button>
+      </div>
+    </div>
+    <div class="sq">
+      <div class="sq-t">ما الفائدة التي حصلت عليها من هذه الأداة؟</div>
+      <div class="sopt" onclick="setSurvey('benefit',0,this)"><div class="sdot"></div>عرفت شيئاً جديداً عن طريقة تفكيري</div>
+      <div class="sopt" onclick="setSurvey('benefit',1,this)"><div class="sdot"></div>فهمت أكثر لماذا تحدث الخلافات</div>
+      <div class="sopt" onclick="setSurvey('benefit',2,this)"><div class="sdot"></div>شعرت بالرغبة في التغيير والتحسين</div>
+      <div class="sopt" onclick="setSurvey('benefit',3,this)"><div class="sdot"></div>لم أستفد كثيراً في الوقت الحالي</div>
+    </div>
+    <div class="sq">
+      <div class="sq-t">كيف تقيّم تجربتك مع المرشد الأسري؟</div>
+      <div class="sopt" onclick="setSurvey('sat',0,this)"><div class="sdot"></div>⭐⭐⭐⭐⭐ ممتازة — مفيدة جداً</div>
+      <div class="sopt" onclick="setSurvey('sat',1,this)"><div class="sdot"></div>⭐⭐⭐⭐ جيدة — استفدت بشكل عام</div>
+      <div class="sopt" onclick="setSurvey('sat',2,this)"><div class="sdot"></div>⭐⭐⭐ متوسطة — تحتاج تحسيناً</div>
+      <div class="sopt" onclick="setSurvey('sat',3,this)"><div class="sdot"></div>⭐⭐ ضعيفة — لم تلبِ توقعاتي</div>
+    </div>
+    <div class="sq">
+      <div class="sq-t">هل لديك استفسار أو ملاحظة للمستشارة؟</div>
+      <textarea class="stxt" id="s-comment" placeholder="اكتب ملاحظتك أو سؤالك هنا..."></textarea>
+    </div>
+  </div>
+  <div class="sact"><button class="btn-sub" onclick="submitSurvey()">✅ إرسال الاستبيان</button></div>
+</div>
+
+<!-- ══ SURVEY DONE ══ -->
+<div id="s-sdone" class="screen">
+  <div class="wrap">
+    <div class="sdone-card">
+      <div style="font-size:56px;margin-bottom:18px;">🌟</div>
+      <h2 style="font-size:24px;font-weight:800;margin-bottom:12px;">شكراً لك!</h2>
+      <p style="font-size:14px;opacity:.85;line-height:1.9;margin-bottom:14px;">تم استلام استبيانك. مشاركتك تساعدنا على تقديم إرشاد أسري أفضل.</p>
+      <p style="font-size:13px;opacity:.65;">ستتواصل معك المستشارة الأسرية قريباً.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════ */
+const MY_EMAIL     = "amane1.1.1984@gmail.com";
+const EJS_KEY      = "IY_2jt3Wb0BxWV33iwR82";
+const EJS_SERVICE  = "service_l0xghzc";
+const EJS_TEMPLATE = "template_x6ui9fc";
+
+// تهيئة EmailJS
+emailjs.init({ publicKey: EJS_KEY });
+
+/* ── BIASES ── */
+const B = {
+  confirmation:{
+    name:"أنت ترى ما تريد أن تراه", icon:"🔍",
+    high:"لاحظنا أنك أحياناً تبحث عن الأدلة التي تؤكد ما في ذهنك، وتتجاهل الجوانب الإيجابية. هذا يجعل الخلافات تبدو أكبر مما هي.",
+    medium:"أحياناً تُركّز على الجانب السلبي أكثر من اللازم. حاول أن ترى الصورة الكاملة.",
+    low:"أنت تميل لرؤية الأمور بشكل متوازن ومنصف. هذه نقطة قوة مهمة.",
+    ah:"✏️ قبل أن تحكم، اسأل نفسك: هل هناك جانب آخر لم أرَه؟",
+    am:"✏️ حاول تذكّر موقف إيجابي واحد قبل أي نقاش.",
+    al:"✏️ واصل هذا التوازن وشارك شريكك كيف تفعل ذلك."
+  },
+  attribution:{
+    name:"معيار مختلف لنفسك ولشريكك", icon:"⚖️",
+    high:"يبدو أنك تعذر نفسك بالظروف، لكن عندما يخطئ شريكك ترى المشكلة في شخصيته. هذا يخلق ظلماً في الحكم.",
+    medium:"أحياناً تختلف معاييرك عند الحكم على نفسك وعلى شريكك. قليل من التأمل يساعد.",
+    low:"أنت تطبق معايير عادلة على نفسك وعلى شريكك. هذا يبني الثقة.",
+    ah:"✏️ عند أي خطأ، اسأل: لو أنا من فعلت هذا، كيف كنت سأبرره؟",
+    am:"✏️ قبل الحكم، تخيل نفسك في مكان شريكك.",
+    al:"✏️ استمر في هذا الإنصاف، إنه أساس الاحترام المتبادل."
+  },
+  allOrNothing:{
+    name:"التفكير بالأبيض والأسود", icon:"🎯",
+    high:"لاحظنا أنك تميل لرؤية الأمور إما ناجحة تماماً أو فاشلة تماماً. هذا يجعل كل خلاف يبدو وكأنه نهاية كل شيء.",
+    medium:"أحياناً تتعامل مع المواقف بشكل حاد. تذكر أن معظم الأمور بينها درجات كثيرة.",
+    low:"أنت تتعامل مع الأمور بمرونة وواقعية. هذا يقلل التوتر كثيراً.",
+    ah:"✏️ في أي موقف، حاول إيجاد شيء إيجابي واحد ولو صغير.",
+    am:"✏️ اسأل نفسك: على مقياس من 1-10، كيف أقيّم هذا الموقف فعلاً؟",
+    al:"✏️ هذه المرونة ميزة. شارك شريكك كيف تفكر."
+  },
+  mindReading:{
+    name:"الاعتقاد بمعرفة أفكار الآخر", icon:"🧠",
+    high:"كثيراً ما تفترض أنك تعرف ما يقصده شريكك دون أن تسأله. هذا يؤدي لسوء فهم كبير.",
+    medium:"أحياناً تتصرف بناءً على افتراضات. السؤال المباشر أفضل من التخمين.",
+    low:"أنت تميل للتأكد قبل الافتراض. هذا يوفر كثيراً من الخلافات.",
+    ah:"✏️ قبل أن تغضب، اسأل شريكك مباشرة: ماذا تقصد بهذا؟",
+    am:"✏️ تدرب على جملة: 'أريد أن أفهم، ماذا تقصد؟'",
+    al:"✏️ عادتك في السؤال تبني تواصلاً حقيقياً. استمر."
+  },
+  catastrophizing:{
+    name:"تضخيم الأمور وتوقع الأسوأ", icon:"🌊",
+    high:"لاحظنا أنك أحياناً تذهب مباشرة للسيناريو الأسوأ عند أي مشكلة. هذا يرفع القلق ويُبعد الحلول.",
+    medium:"أحياناً تبالغ في تقدير حجم المشكلة. خذ نفساً قبل الحكم.",
+    low:"أنت تتعامل مع المشاكل بهدوء ووضوح. هذا يساعدك على إيجاد الحلول.",
+    ah:"✏️ عند أي أزمة، اسأل: هل حدث هذا من قبل وتجاوزناه؟",
+    am:"✏️ حاول تقدير: ما احتمال حدوث أسوأ سيناريو فعلاً؟",
+    al:"✏️ هدوؤك في الأزمات يُلهم شريكك. أخبره بذلك."
+  }
+};
+
+const QS = [
+  {b:'confirmation',t:'عندما يحدث خلاف، أبحث في ذاكرتي عن مواقف تثبت أنني كنت على حق',w:2},
+  {b:'confirmation',t:'أشعر أن شريكي لا يتغير لأنني أتذكر الأخطاء أكثر من التحسن',w:2},
+  {b:'confirmation',t:'حتى عندما يتصرف شريكي بشكل لطيف، أشك أحياناً في النية',w:1.5},
+  {b:'confirmation',t:'أميل لطلب رأي الأشخاص الذين أعرف أنهم سيوافقونني',w:1.5},
+  {b:'attribution',t:'عندما أخطئ أنا أرى أن الظرف هو السبب، لكن عندما يخطئ شريكي أرى أنه المشكلة',w:2},
+  {b:'attribution',t:'نجاحاتي من جهدي، أما نجاحات شريكي فأحياناً أعزوها للحظ',w:2},
+  {b:'attribution',t:'أجد صعوبة في تصور أن تصرفات شريكي السلبية بسبب ضغوط خارجية',w:1.5},
+  {b:'attribution',t:'أعتقد أن أخطاء شريكي تعكس طبيعته الحقيقية أكثر من أخطائي',w:1.5},
+  {b:'allOrNothing',t:'عندما يخطئ شريكي خطأً واحداً يصعب عليّ رؤية الجوانب الإيجابية الأخرى',w:2},
+  {b:'allOrNothing',t:'إذا لم تُحل المشكلة بشكل كامل أشعر أن الأمور فاشلة',w:2},
+  {b:'allOrNothing',t:'الشريك إما جيد أو سيئ، والأمور الوسط نادراً ما أعتبرها',w:1.5},
+  {b:'allOrNothing',t:'عندما تسوء الأمور أجد صعوبة في تذكر الأوقات الجيدة',w:1.5},
+  {b:'mindReading',t:'أعرف عادةً ما يقصده شريكي قبل أن يكمل كلامه',w:2},
+  {b:'mindReading',t:'لا أحتاج أن أسأل شريكي عن مشاعره لأنني أعرفها أصلاً',w:2},
+  {b:'mindReading',t:'عندما يتصرف شريكي بطريقة معينة أنا متأكد من نيته حتى لو لم يوضح',w:1.5},
+  {b:'mindReading',t:'أتوقع أن شريكي يعرف ما أشعر به دون أن أقوله',w:1.5},
+  {b:'catastrophizing',t:'عندما تحدث مشكلة كبيرة بيننا أفكر أحياناً بأن الأمور لن تتحسن',w:2},
+  {b:'catastrophizing',t:'خلاف واحد يجعلني أشعر أن مستقبل الأسرة في خطر',w:2},
+  {b:'catastrophizing',t:'أتوقع دائماً أن مشاكلنا الحالية ستؤثر سلباً على أبنائنا',w:1.5},
+  {b:'catastrophizing',t:'عند الأزمات يصعب عليّ رؤية أي مخرج قريب',w:1.5}
+];
+
+/* ── STATE ── */
+let couple={hName:'',hEmail:'',hPhone:'',wName:'',wEmail:'',wPhone:'',cNum:''};
+let role='', done=[], scores={};
+let qi=0, ans=[];
+let sv={attend:null,benefit:null,sat:null};
+let repText='', repSubj='';
+
+/* ── NAV ── */
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function g(id){return document.getElementById(id);}
+function val(id){return g(id).value.trim();}
+
+/* ── COUPLE ── */
+function startCouple(){
+  const hN=val('h-name'),wN=val('w-name'),hE=val('h-email'),wE=val('w-email');
+  if(!hN||!wN){alert('يرجى إدخال اسم الزوج والزوجة');return;}
+  couple={hName:hN,hEmail:hE,hPhone:val('h-phone'),wName:wN,wEmail:wE,wPhone:val('w-phone'),cNum:val('c-num')};
+  refreshRole(); show('s-role');
+}
+
+function refreshRole(){
+  const hD=done.includes('زوج'), wD=done.includes('زوجة');
+  g('rh-h').textContent=hD?'✅ أكمل التقييم':'يبدأ التقييم';
+  g('rh-w').textContent=wD?'✅ أكملت التقييم':'تبدأ التقييم';
+  g('rbtn-h').className='rbtn hus'+(hD?' done':'');
+  g('rbtn-w').className='rbtn wif'+(wD?' done':'');
+}
+
+function selectRole(r){
+  if(done.includes(r)){alert('هذا الطرف أكمل التقييم بالفعل');return;}
+  role=r; qi=0; ans=[];
+  renderQ(); show('s-quiz');
+}
+
+/* ── QUIZ ── */
+function renderQ(){
+  const q=QS[qi],tot=QS.length,pct=((qi+1)/tot*100).toFixed(0);
+  const nm=role==='زوج'?couple.hName:couple.wName;
+  g('q-tag').textContent=(role==='زوج'?'🧔 ':'👩 ')+nm;
+  g('q-prog').textContent=`السؤال ${qi+1} من ${tot}`;
+  g('p-fill').style.width=pct+'%';
+  g('q-body').innerHTML=`<div class="qtext">${q.t}</div><div class="opts">${
+    [{v:1,e:'😌',l:'لا أوافق بشدة'},{v:2,e:'🙁',l:'لا أوافق'},{v:3,e:'😐',l:'أحياناً'},{v:4,e:'😟',l:'أوافق'},{v:5,e:'😣',l:'أوافق بشدة'}]
+    .map(o=>`<button class="opt" onclick="pickA(${o.v},this)">${o.e} ${o.l}</button>`).join('')
+  }</div>`;
+  const nb=g('btn-next');
+  nb.disabled=true;
+  nb.textContent=qi<QS.length-1?'التالي ←':'عرض نتائجي ←';
+}
+
+function pickA(v,btn){
+  document.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel'); ans[qi]=v;
+  g('btn-next').disabled=false;
+}
+
+function nextQ(){
+  if(ans[qi]===undefined)return;
+  if(qi<QS.length-1){qi++;renderQ();}
+  else{
+    const sc=calcScores();
+    scores[role]=sc; done.push(role);
+    renderResults(sc); updatePartnerBtn();
+    show('s-res');
+  }
+}
+
+/* ── SCORING ── */
+function calcScores(){
+  const raw={},mx={};
+  Object.keys(B).forEach(k=>{raw[k]=0;mx[k]=0;});
+  QS.forEach((q,i)=>{const a=ans[i]||3;raw[q.b]+=a*q.w;mx[q.b]+=5*q.w;});
+  const sc={};
+  Object.keys(B).forEach(k=>{
+    const p=Math.round((raw[k]/mx[k])*100);
+    sc[k]={p,lv:p>=65?'high':p>=40?'medium':'low'};
+  });
+  return sc;
+}
+
+function lvl(l){return l==='high'?'يحتاج اهتماماً':l==='medium'?'متوسط':'جيد';}
+
+function renderResults(sc){
+  const nm=role==='زوج'?couple.hName:couple.wName;
+  g('r-title').textContent=`نتائج ${nm}`;
+  g('r-sub').textContent=`${role} — المرشد الأسري`;
+  const sorted=Object.entries(sc).sort((a,b)=>b[1].p-a[1].p);
+  g('r-body').innerHTML=sorted.map(([k,s])=>{
+    const bi=B[k];
+    const actKey='a'+s.lv[0];
+    return `<div class="bc ${s.lv}">
+      <div class="btop"><span class="bname">${bi.icon} ${bi.name}</span><span class="blvl ${s.lv}">${lvl(s.lv)}</span></div>
+      <div class="bbar"><div class="bfill ${s.lv}" style="width:${s.p}%"></div></div>
+      <div class="bsimple"><b>ماذا يعني هذا؟</b><br>${bi[s.lv]}<div class="baction">${bi[actKey]}</div></div>
+    </div>`;
+  }).join('');
+}
+
+function updatePartnerBtn(){
+  const btn=g('btn-partner');
+  const both=done.length>=2;
+  btn.textContent=both?'📋 أكمل استبيان المتابعة':`🔄 تقييم ${role==='زوج'?'الزوجة':'الزوج'}`;
+  btn.onclick=both?()=>show('s-survey'):switchPartner;
+}
+function switchPartner(){refreshRole();show('s-role');}
+
+/* ── EMAIL ── */
+async function goSend(){
+  show('s-send');
+
+  // بناء التقرير
+  let txt='المرشد الاسري - تقرير التقييم\n';
+  txt+='================================\n';
+  txt+=`الزوج: ${couple.hName}\n`;
+  txt+=`هاتف الزوج: ${couple.hPhone||'---'}\n`;
+  txt+=`بريد الزوج: ${couple.hEmail||'---'}\n\n`;
+  txt+=`الزوجة: ${couple.wName}\n`;
+  txt+=`هاتف الزوجة: ${couple.wPhone||'---'}\n`;
+  txt+=`بريد الزوجة: ${couple.wEmail||'---'}\n`;
+  if(couple.cNum) txt+=`\nرقم القضية: ${couple.cNum}`;
+  txt+='\n\n';
+
+  Object.entries(scores).forEach(([r,sc])=>{
+    const nm=r==='زوج'?couple.hName:couple.wName;
+    txt+=`----- نتائج ${nm} (${r}) -----\n`;
+    Object.entries(sc).sort((a,b)=>b[1].p-a[1].p).forEach(([k,s])=>{
+      const icon=s.lv==='high'?'[مرتفع]':s.lv==='medium'?'[متوسط]':'[جيد]  ';
+      txt+=`${icon} ${B[k].name}: ${s.p}%\n`;
+    });
+    const hi=Object.entries(sc).filter(([,s])=>s.lv==='high');
+    if(hi.length) txt+=`** يحتاج اهتماما مباشرا: ${hi.map(([k])=>B[k].name).join(' / ')}\n`;
+    txt+='\n';
+  });
+
+  // ملخص ذكي
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:400,
+        messages:[{role:'user',content:`انت مساعد مستشارة اسرية. هذا تقرير تقييم:\n${txt}\nاكتب 3 جمل فقط: ابرز نتيجتين وتوصية واحدة للجلسة. عربية فقط بدون تنسيق.`}]
+      })
+    });
+    const d=await res.json();
+    const sum=d.content?.[0]?.text?.trim();
+    if(sum) txt+=`---\nملخص ذكي للجلسة:\n${sum}\n`;
+  }catch(e){}
+
+  // إرسال مباشر عبر EmailJS
+  try{
+    await emailjs.send(EJS_SERVICE, EJS_TEMPLATE, {
+      to_email: MY_EMAIL,
+      subject:  `تقرير المرشد الاسري - ${couple.hName} و ${couple.wName}`,
+      report:   txt
+    });
+    // نجح الإرسال — اذهب مباشرة لشاشة النجاح
+    afterSend();
+  } catch(err){
+    // فشل الإرسال — اعرض التقرير للنسخ اليدوي كاحتياط
+    console.error('EmailJS error:', err);
+    repText=txt;
+    repSubj=`تقرير المرشد الاسري - ${couple.hName} و ${couple.wName}`;
+    const href=`mailto:${MY_EMAIL}?subject=${encodeURIComponent(repSubj)}&body=${encodeURIComponent(txt)}`;
+    g('e-title').textContent=`التقرير جاهز — ${couple.hName} و${couple.wName}`;
+    g('r-preview').textContent=txt;
+    g('mailto-a').href=href;
+    try{ await navigator.clipboard.writeText(txt); g('copy-ok').style.display='block'; }catch(e){}
+    show('s-ready');
+  }
+}
+
+function copyReport(){
+  const ta=document.createElement('textarea');
+  ta.value=repText;
+  ta.style.cssText='position:fixed;left:-9999px;top:-9999px;opacity:0;';
+  document.body.appendChild(ta);
+  ta.focus(); ta.select();
+  try{
+    document.execCommand('copy');
+    g('copy-ok').style.display='block';
+    g('copy-ok').textContent='✅ تم النسخ — افتحي بريدك والصقي التقرير';
+  }catch(e){alert('يرجى نسخ التقرير يدوياً من الأعلى');}
+  document.body.removeChild(ta);
+}
+
+function afterSend(){
+  const both=done.length>=2;
+  g('d-title').textContent=both?'تم الإرسال! ✅':'تم الإرسال! ✅';
+  g('d-msg').textContent=both
+    ?`وصلت نتائج ${couple.hName} و${couple.wName} إلى المستشارة الأسرية.`
+    :`وصل تقرير ${role==='زوج'?couple.hName:couple.wName} إلى المستشارة. يمكن للطرف الآخر إكمال التقييم لاحقاً.`;
+  show('s-done');
+}
+
+/* ── SURVEY ── */
+function setAttend(v){
+  sv.attend=v;
+  g('ayes').className='abtn y'+(v?' sy':'');
+  g('ano').className='abtn n'+(!v?' sn':'');
+}
+
+function setSurvey(type,idx,el){
+  sv[type]=idx;
+  document.querySelectorAll(`[onclick^="setSurvey('${type}"]`).forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+async function submitSurvey(){
+  const comment=g('s-comment').value.trim();
+  const benefits=['عرفت شيئا جديدا عن تفكيري','فهمت اسباب الخلافات بشكل اعمق','شعرت بالرغبة في التغيير','لم استفد كثيرا'];
+  const sats=['ممتازة','جيدة','متوسطة','ضعيفة'];
+
+  let st='استبيان المتابعة - المرشد الاسري\n================================\n';
+  st+=`الزوج: ${couple.hName} | الزوجة: ${couple.wName}\n`;
+  st+=`سيحضر الدورة: ${sv.attend===true?'نعم':sv.attend===false?'لا':'لم يجب'}\n`;
+  st+=`الفائدة: ${sv.benefit!==null?benefits[sv.benefit]:'لم يجب'}\n`;
+  st+=`التقييم: ${sv.sat!==null?sats[sv.sat]:'لم يجب'}\n`;
+  if(comment) st+=`استفسار: ${comment}\n`;
+
+  const subj=`استبيان المتابعة - ${couple.hName} و ${couple.wName}`;
+
+  // إرسال مباشر عبر EmailJS
+  try{
+    await emailjs.send(EJS_SERVICE, EJS_TEMPLATE, {
+      to_email: MY_EMAIL,
+      subject:  subj,
+      report:   st
+    });
+  }catch(e){
+    // احتياط: mailto
+    window.location.href=`mailto:${MY_EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(st)}`;
+  }
+  setTimeout(()=>show('s-sdone'),800);
+}
+</script>
+</body>
+</html>
